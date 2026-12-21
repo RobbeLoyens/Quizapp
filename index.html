@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153f35">
+  <title>The Christmas Quiz</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="quiz.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="The Christmas Quiz home"><span aria-hidden="true">✳</span> THE CHRISTMAS QUIZ</a>
+      <span class="masthead-note">A LITTLE HOLIDAY TRADITION</span>
+    </header>
+
+    <section id="setup" class="screen">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true">✦</span> MADE FOR MERRY MOMENTS</p>
+          <h1>Gather round.<br><em>It’s quiz time.</em></h1>
+          <p class="intro">A little festive trivia, a little friendly competition, and a whole lot of Christmas cheer.</p>
+          <div class="details"><span>✦ &nbsp;4 ROUNDS</span><span>✦ &nbsp;1–6 TEAMS</span><span>✦ &nbsp;ALL AGES</span></div>
+        </div>
+        <div class="illustration" aria-hidden="true">
+          <span class="sparkle sparkle-one">✦</span><span class="sparkle sparkle-two">✧</span>
+          <span class="moon">✳</span>
+          <span class="tree tree-one">▲<br>▲<br>▲</span><span class="tree tree-two">▲<br>▲<br>▲</span>
+          <span class="gift">✦</span>
+          <span class="snow">✳ &nbsp; ✦ &nbsp; ✳</span>
+        </div>
+      </div>
+      <div class="setup-card">
+        <div>
+          <p class="eyebrow red">LET’S GET STARTED</p>
+          <h2>Who’s playing?</h2>
+          <p>Gather your people into teams (or play solo). Add one name per line.</p>
+        </div>
+        <form id="setup-form">
+          <label for="team-names">TEAM NAMES <span>1 to 6 teams</span></label>
+          <textarea id="team-names" rows="3" maxlength="180" required>Team Holly
+Team Jolly</textarea>
+          <p id="setup-error" class="error" role="alert"></p>
+          <button type="submit" class="button">Let’s play <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section id="game" class="screen" hidden>
+      <div class="game-heading">
+        <div><p class="eyebrow red">TIME TO TEST YOUR TINSEL</p><h1>Make it <em>merry.</em></h1></div>
+        <button id="restart-game" type="button" class="text-button">Start over ↗</button>
+      </div>
+      <div class="game-layout">
+        <div class="question-card">
+          <div class="question-meta"><span id="question-number"></span><span id="round-number"></span></div>
+          <div class="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
+          <p class="turn-label">IT’S YOUR TURN, <strong id="current-team"></strong></p>
+          <h2 id="question-text"></h2>
+          <div id="answers" class="answers"></div>
+          <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+          <button id="next-question" type="button" class="button" hidden>Next question <span aria-hidden="true">→</span></button>
+        </div>
+        <aside class="score-card">
+          <p class="eyebrow">THE FRIENDLY COMPETITION</p>
+          <h2>Scoreboard <span aria-hidden="true">✳</span></h2>
+          <p>One point for every correct answer.</p>
+          <ol id="scoreboard" class="scoreboard"></ol>
+          <div class="score-note"><span aria-hidden="true">✦</span> It’s the taking part that counts. Mostly.</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="results" class="screen" hidden>
+      <div class="results-card">
+        <div class="results-star" aria-hidden="true">✳</div>
+        <p class="eyebrow red">THAT’S A WRAP</p>
+        <h1>What a <em>cracker!</em></h1>
+        <p id="winner" class="winner"></p>
+        <ol id="final-scores" class="scoreboard final-scores"></ol>
+        <button id="play-again" type="button" class="button">Play again <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+    <footer>MADE FOR TOGETHERNESS <span aria-hidden="true">✳</span> AND A LITTLE BIT OF TRIVIA</footer>
+  </main>
+</body>
+</html>
