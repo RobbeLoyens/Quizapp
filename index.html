@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#163d32">
+    <meta name="description" content="A cozy, easy-to-run family quiz for Christmas Eve.">
+    <title>Familiyquiz</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Familiyquiz home">
+          <span class="brand-mark" aria-hidden="true">F</span>
+          <span>Familiyquiz</span>
+        </a>
+        <div class="topbar-right">
+          <span class="save-indicator" id="save-indicator">Saved on this device</span>
+          <button class="button button-secondary button-small config-button" id="quizzes-button" type="button">My quizzes</button>
+          <button class="button button-secondary button-small config-button" id="configure-button" type="button">Quizmaster setup</button>
+          <button class="button button-quiet button-small" id="projection-toggle" type="button">Projection mode</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar">
+          <div class="sidebar-label">YOUR QUIZ</div>
+          <nav class="round-nav" id="round-nav" aria-label="Quiz rounds"></nav>
+          <div class="sidebar-bottom">
+            <div class="sidebar-note">
+              <span class="note-icon" aria-hidden="true">*</span>
+              <p>Made for good company, a little friendly rivalry, and Christmas Eve.</p>
+            </div>
+            <button class="button button-quiet button-small reset-button" id="reset-button" type="button">Reset scores &amp; progress</button>
+          </div>
+        </aside>
+
+        <main class="main-content">
+          <div class="page-heading" id="page-heading"></div>
+          <section class="notice" id="phone-session" aria-live="polite" hidden></section>
+          <section class="scoreboard-section" aria-label="Team scores">
+            <div class="section-kicker">THE SCOREBOARD</div>
+            <div class="scoreboard" id="scoreboard"></div>
+            <div class="team-controls" id="team-controls"></div>
+          </section>
+          <section id="final-video" class="card final-video" aria-label="Final associations video" hidden></section>
+          <section class="round-content" id="round-content" aria-live="polite"></section>
+          <footer class="footer-note">Quizmaster data stays on this device. Phone play uses your local Wi-Fi.</footer>
+        </main>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="configuration-dialog" id="configuration-dialog" aria-labelledby="configuration-title">
+      <div class="configuration-window">
+        <header class="configuration-header">
+          <div>
+            <p class="section-kicker">QUIZMASTER TOOLS</p>
+            <h2 id="configuration-title">Quiz configuration</h2>
+            <p>Prepare teams and rounds, then save this quiz to reuse it later.</p>
+          </div>
+          <button class="button button-quiet button-small" id="close-configuration" type="button" aria-label="Close configuration">Close</button>
+        </header>
+        <div class="configuration-layout">
+          <nav class="configuration-nav" id="configuration-nav" aria-label="Configuration sections"></nav>
+          <section class="configuration-panel" id="configuration-panel" aria-live="polite"></section>
+        </div>
+        <footer class="configuration-footer">
+          <span id="configuration-status" role="status" aria-live="polite">Edits save automatically on this device.</span>
+          <button class="button" id="done-configuration" type="button">Done</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog class="confirm-dialog" id="reset-dialog">
+      <form method="dialog">
+        <p class="section-kicker">START FRESH?</p>
+        <h2>Reset this quiz?</h2>
+        <p>Your questions and team names will stay, but scores and round progress will be cleared.</p>
+        <div class="dialog-actions">
+          <button class="button button-quiet" value="cancel">Keep playing</button>
+          <button class="button button-danger" id="confirm-reset" value="reset">Reset quiz</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

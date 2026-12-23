@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#163d32">
+    <title>Familiyquiz · Play along</title>
+    <link rel="stylesheet" href="participant.css">
+    <script src="participant.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">F</span> Familiyquiz</div>
+      <span class="connection" id="connection" role="status">Connecting…</span>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">FAMILY QUIZ NIGHT</p>
+        <h1 id="quiz-name">Play along</h1>
+        <p>Follow the quiz live from your phone.</p>
+      </section>
+      <section class="card team-card">
+        <div class="team-heading"><div><p class="eyebrow">YOUR TEAM</p><label for="team">Choose your team</label></div><div class="score"><strong id="score">–</strong><span>points</span></div></div>
+        <select id="team" aria-label="Choose your team" disabled><option>Waiting for the quizmaster…</option></select>
+        <div id="team-actions" hidden>
+          <form id="team-name-form" class="team-name-form">
+            <label for="team-name">Team name</label>
+            <div class="team-name-controls"><input id="team-name" type="text" maxlength="28" required><button type="submit">Save name</button></div>
+          </form>
+          <button id="ready" class="ready-button" type="button">Ready</button>
+        </div>
+        <p id="team-message" role="status"></p>
+      </section>
+      <section id="round" class="round" aria-live="polite">
+        <div class="card"><h2>Waiting for the quizmaster</h2><p>The current question will appear here when the quiz starts.</p></div>
+      </section>
+      <p class="footer">The quizmaster controls the quiz. Keep this page open to follow along.</p>
+    </main>
+  </body>
+</html>
